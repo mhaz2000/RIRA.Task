@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+option csharp_namespace = "RIRA.InterviewTask.Api";
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+
+message PersonModel {
+  int32 id = 1;
+  string name = 2;
+  string lastName = 3;
+  string nationalCode = 4;
+  google.protobuf.Timestamp birthDate = 5;
+}
+
+message PersonId {
+  int32 id = 1;
+}
+
+message PersonList {
+  repeated PersonModel People = 1;
+}
+
+service PersonGrpcService {
+  rpc Create (PersonModel) returns (PersonModel);
+  rpc GetById (PersonId) returns (PersonModel);
+  rpc GetAll (google.protobuf.Empty) returns (PersonList);
+  rpc Update (PersonModel) returns (PersonModel);
+  rpc Delete (PersonId) returns (google.protobuf.Empty);
+}

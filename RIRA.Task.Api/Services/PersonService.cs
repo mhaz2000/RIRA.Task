@@ -4,11 +4,11 @@ using RIRA.InterviewTask.Application.Managers;
 
 namespace RIRA.InterviewTask.Api.Services
 {
-    public class Peopleervice : PersonGrpcService.PersonGrpcServiceBase
+    public class PersonService : PersonGrpcService.PersonGrpcServiceBase
     {
         private readonly IPersonManager _personManager;
 
-        public Peopleervice(IPersonManager personManager)
+        public PersonService(IPersonManager personManager)
         {
             _personManager = personManager;
         }
